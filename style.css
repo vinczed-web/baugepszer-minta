@@ -414,7 +414,63 @@ transform: translateY(-2px);
 text-decoration: none;
 }
 
+/* Mobil nézet finomítása */
 @media (max-width: 720px) {
+.nav-inner {
+flex-direction: column;
+align-items: center;
+padding: 10px 14px;
+gap: 8px;
+}
+
+.logo img {
+height: 30px;
+max-height: 30px;
+}
+
+.nav-links {
+width: 100%;
+justify-content: center;
+gap: 14px;
+}
+
+.nav-links a {
+font-size: 0.84rem;
+padding: 2px 0;
+}
+
+.hero {
+padding: 38px 18px;
+}
+
+.hero h1 {
+font-size: 1.85rem;
+margin-bottom: 10px;
+}
+
+.hero p {
+font-size: 0.96rem;
+line-height: 1.5;
+margin-bottom: 20px;
+}
+
+.hero-actions {
+gap: 10px;
+}
+
+.btn {
+padding: 10px 16px;
+font-size: 0.88rem;
+}
+
+.section {
+padding: 48px 0;
+}
+
+.section h2 {
+font-size: 1.5rem;
+}
+
 .portfolio-grid {
 grid-template-columns: 1fr;
 }
