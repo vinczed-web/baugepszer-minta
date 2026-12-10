@@ -574,3 +574,152 @@ body {
     transform: none;
   }
 }
+/* Lenyíló fül ("Ismerj meg minket" részletei) */
+.lenyilo-ful {
+  margin-top: 16px;
+  background-color: #ffffff;
+  border: 1px solid #dbe4ef;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+
+.lenyilo-fejlec {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.96rem;
+}
+
+.lenyilo-fejlec::-webkit-details-marker {
+  display: none;
+}
+
+.lenyilo-jel {
+  color: #1d4ed8;
+  font-size: 1.25rem;
+  font-weight: bold;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.lenyilo-ful[open] .lenyilo-jel {
+  transform: rotate(45deg);
+}
+
+.lenyilo-tartalom {
+  padding: 4px 18px 18px;
+}
+
+@media (max-width: 720px) {
+  .lenyilo-fejlec {
+    padding: 12px 14px;
+    font-size: 0.88rem;
+  }
+
+  .lenyilo-tartalom {
+    padding: 4px 14px 14px;
+  }
+}
+/* Lenyíló fülek ("Ismerj meg minket" és "Szolgáltatásaink") */
+.rolunk-ful {
+  background-color: #ffffff;
+  border: 1px solid #dbe4ef;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.rolunk-fejlec {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #0b1324 0%, #162d59 55%, #1d4ed8 100%);
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-left: 5px solid #60a5fa;
+  user-select: none;
+}
+
+.rolunk-fejlec::-webkit-details-marker {
+  display: none;
+}
+
+.rolunk-cim-blokk {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rolunk-cim {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.rolunk-allapot {
+  font-size: 0.82rem;
+  color: #dbeafe;
+  font-weight: 500;
+}
+
+.lenyilo-jel {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1;
+  transition: transform 0.22s ease;
+}
+
+.rolunk-ful[open] .lenyilo-jel {
+  transform: rotate(45deg);
+}
+
+.rolunk-tartalom {
+  padding: 20px 22px 22px;
+  animation: leugrikFinoman 0.28s ease-out;
+}
+
+@keyframes leugrikFinoman {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .rolunk-fejlec {
+    padding: 14px 16px;
+    border-left-width: 4px;
+  }
+
+  .rolunk-cim {
+    font-size: 1.15rem;
+  }
+
+  .rolunk-allapot {
+    font-size: 0.76rem;
+  }
+
+  .lenyilo-jel {
+    font-size: 1.25rem;
+  }
+
+  .rolunk-tartalom {
+    padding: 15px 16px 16px;
+  }
+}
