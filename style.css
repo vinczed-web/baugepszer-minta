@@ -1,0 +1,261 @@
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: Arial, Helvetica, sans-serif;
+line-height: 1.6;
+background-color: #f8fafc;
+color: #0f172a;
+}
+
+.container {
+max-width: 1040px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+/* Felső menü */
+.navbar {
+background-color: #ffffff;
+border-bottom: 1px solid #e2e8f0;
+position: sticky;
+top: 0;
+z-index: 10;
+}
+
+.nav-inner {
+max-width: 1040px;
+margin: 0 auto;
+padding: 14px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 16px;
+flex-wrap: wrap;
+}
+
+.logo {
+font-weight: bold;
+font-size: 1.1rem;
+color: #0f172a;
+text-decoration: none;
+}
+
+.nav-links {
+display: flex;
+gap: 18px;
+flex-wrap: wrap;
+}
+
+.nav-links a {
+text-decoration: none;
+color: #334155;
+font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+color: #1d4ed8;
+}
+
+/* Fejléc */
+.hero {
+background: linear-gradient(135deg, #0f172a, #1d4ed8);
+color: #ffffff;
+padding: 72px 20px;
+}
+
+.hero-inner {
+max-width: 780px;
+margin: 0 auto;
+}
+
+.badge {
+display: inline-block;
+background-color: rgba(255, 255, 255, 0.16);
+padding: 6px 12px;
+border-radius: 999px;
+font-size: 0.85rem;
+margin-bottom: 16px;
+}
+
+.hero h1 {
+font-size: 2.4rem;
+margin-bottom: 14px;
+}
+
+.hero p {
+font-size: 1.08rem;
+opacity: 0.95;
+margin-bottom: 24px;
+}
+
+.hero-actions {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.btn {
+display: inline-block;
+padding: 11px 20px;
+border-radius: 8px;
+text-decoration: none;
+font-weight: bold;
+}
+
+.btn-primary {
+background-color: #ffffff;
+color: #1d4ed8;
+}
+
+.btn-secondary {
+border: 1px solid rgba(255, 255, 255, 0.5);
+color: #ffffff;
+}
+
+/* Szakaszok */
+.section {
+padding: 64px 0;
+}
+
+.section-alt {
+background-color: #eef2f6;
+}
+
+.section h2 {
+font-size: 1.8rem;
+margin-bottom: 12px;
+}
+
+.lead {
+max-width: 740px;
+color: #334155;
+margin-bottom: 28px;
+}
+
+.info-grid,
+.services-grid,
+.portfolio-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 20px;
+}
+
+.info-box,
+.service-card,
+.project-card,
+.contact-card {
+background-color: #ffffff;
+border-radius: 12px;
+border: 1px solid #e2e8f0;
+box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.info-box,
+.service-card,
+.contact-card {
+padding: 22px;
+}
+
+.info-box h3,
+.service-card h3 {
+margin-bottom: 8px;
+font-size: 1.12rem;
+}
+
+.info-box p,
+.service-card p {
+color: #475569;
+font-size: 0.96rem;
+}
+
+/* Portfólió kártyák képpel és leírással */
+.project-card {
+overflow: hidden;
+display: flex;
+flex-direction: column;
+}
+
+.project-card img {
+width: 100%;
+height: 210px;
+object-fit: cover;
+background-color: #cbd5e1;
+display: block;
+}
+
+.project-body {
+padding: 20px;
+}
+
+.tag {
+display: inline-block;
+font-size: 0.78rem;
+font-weight: bold;
+color: #1d4ed8;
+background-color: #dbeafe;
+padding: 4px 10px;
+border-radius: 999px;
+margin-bottom: 10px;
+}
+
+.project-body h3 {
+margin-bottom: 8px;
+font-size: 1.15rem;
+}
+
+.project-body p {
+color: #475569;
+font-size: 0.95rem;
+}
+
+.contact-card p + p {
+margin-top: 8px;
+}
+
+.footer {
+background-color: #0f172a;
+color: #cbd5e1;
+text-align: center;
+padding: 24px 20px;
+font-size: 0.9rem;
+}.nav-inner {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+}
+
+.logo {
+display: inline-flex;
+align-items: center;
+flex-shrink: 0;
+}
+
+.logo img {
+height: 36px;
+max-height: 36px;
+max-width: 170px;
+width: auto;
+display: block;
+object-fit: contain;
+border-radius: 6px;
+}
+
+.contact-card a,
+.footer a {
+color: inherit;
+text-decoration: none;
+}
+
+.contact-card a:hover,
+.footer a:hover {
+text-decoration: underline;
+}
