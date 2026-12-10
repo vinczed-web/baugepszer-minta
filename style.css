@@ -723,3 +723,68 @@ body {
     padding: 15px 16px 16px;
   }
 }
+/* Lenyíló fülek kék kártya-fejléccel (mobil + asztali) */
+details.rolunk-ful {
+  background-color: #ffffff !important;
+  border: 1px solid #dbe4ef !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08) !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+summary.rolunk-fejlec {
+  list-style: none !important;
+  cursor: pointer !important;
+  padding: 16px 20px !important;
+  background: linear-gradient(135deg, #0b1324 0%, #162d59 55%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 14px !important;
+  border-left: 5px solid #60a5fa !important;
+}
+
+summary.rolunk-fejlec::-webkit-details-marker,
+summary.rolunk-fejlec::marker {
+  display: none !important;
+  content: "" !important;
+}
+
+.rolunk-cim-blokk {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+.rolunk-cim {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #ffffff !important;
+}
+
+.rolunk-allapot {
+  font-size: 0.8rem !important;
+  color: #dbeafe !important;
+  font-weight: 500 !important;
+}
+
+.lenyilo-jel {
+  color: #ffffff !important;
+  font-size: 1.45rem !important;
+  font-weight: bold !important;
+  line-height: 1 !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.22s ease !important;
+}
+
+details.rolunk-ful[open] .lenyilo-jel {
+  transform: rotate(45deg) !important;
+}
+
+.rolunk-tartalom {
+  padding: 18px 20px 20px !important;
+}
