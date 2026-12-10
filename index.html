@@ -94,7 +94,9 @@ Válogatás a gépészeti szerelési, csőhálózati és berendezés-telepítés
 
 <div class="portfolio-grid">
 <article class="project-card">
+<div class="project-media">
 <img src="kepek/bojler-szereles.jpg" alt="Tározótartály és csővezeték szerelése" />
+</div>
 <div class="project-body">
 <span class="tag">Bojler &amp; Csőszerelés</span>
 <h3>Tárolótartály bekötése és szerelése</h3>
@@ -105,7 +107,9 @@ Hőszigetelt és réz csővezetékek, elzárók és szivattyúegység szakszerű
 </article>
 
 <article class="project-card">
+<div class="project-media">
 <img src="kepek/futesoszto.jpg" alt="Fűtésosztó-gyűjtő szekrény kialakítása" />
+</div>
 <div class="project-body">
 <span class="tag">Fűtésszerelés</span>
 <h3>Fűtésosztó-gyűjtő kiépítése</h3>
@@ -116,7 +120,9 @@ Körönként szabályozható osztó-gyűjtő egység beépítése mérőkkel, sz
 </article>
 
 <article class="project-card">
+<div class="project-media">
 <img src="kepek/kulteri-egyseg.jpg" alt="Kültéri hőszivattyús vagy klíma egység telepítése" />
+</div>
 <div class="project-body">
 <span class="tag">Hőszivattyú &amp; Klíma</span>
 <h3>Kültéri gépészeti egység telepítése</h3>
@@ -127,7 +133,9 @@ Kültéri egység stabil konzolra rögzítése, szigetelt vezetékekkel és véd
 </article>
 
 <article class="project-card">
+<div class="project-media">
 <img src="kepek/kazan-csovezes.jpg" alt="Fali kazán és réz csőhálózat bekötése" />
+</div>
 <div class="project-body">
 <span class="tag">Kazán &amp; Gépészet</span>
 <h3>Kazán és rézcsöves rendszer bekötése</h3>
@@ -159,6 +167,42 @@ Fali kazán beépítése áttekinthető rézcsövezéssel, szerelvényekkel és 
 <a href="tel:+36302349269">+36 30 234 9269</a> •
 <a href="mailto:baugepszer@gmail.com">baugepszer@gmail.com</a>
 </p>
+<div class="top-link-wrap">
+<a href="#" class="top-link">↑ Tetejére</a>
+</div>
 </footer>
+
+<script>
+(function () {
+const elemek = document.querySelectorAll(
+".hero-inner, .section h2, .lead, .info-box, .service-card, .project-card, .contact-card"
+);
+
+elemek.forEach((el) => el.classList.add("uszik-jobb"));
+
+const figyelo = new IntersectionObserver(
+(bejegyzesek) => {
+bejegyzesek.forEach((entry) => {
+if (entry.isIntersecting) {
+const szulo = entry.target.parentElement;
+const testverIndex = szulo
+? Array.from(szulo.children).indexOf(entry.target)
+: 0;
+
+entry.target.style.animationDelay = `${Math.min(testverIndex * 0.14, 0.7)}s`;
+entry.target.classList.add("lathato");
+figyelo.unobserve(entry.target);
+}
+});
+},
+{
+threshold: 0.12,
+rootMargin: "0px 0px -40px 0px",
+}
+);
+
+elemek.forEach((el) => figyelo.observe(el));
+})();
+</script>
 </body>
 </html>
