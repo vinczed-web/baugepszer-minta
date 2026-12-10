@@ -10,30 +10,55 @@ scroll-behavior: smooth;
 
 body {
 font-family: Arial, Helvetica, sans-serif;
-line-height: 1.6;
-background-color: #f8fafc;
+line-height: 1.65;
+background-color: #f4f7fb;
 color: #0f172a;
+overflow-x: hidden;
 }
 
 .container {
-max-width: 1040px;
+max-width: 1080px;
 margin: 0 auto;
-padding: 0 20px;
+padding: 0 22px;
+}
+
+/* Jobbról beúszó animáció (görgetésre indul) */
+@keyframes beuszasJobbrol {
+0% {
+opacity: 0;
+transform: translateX(52px);
+}
+100% {
+opacity: 1;
+transform: translateX(0);
+}
+}
+
+.uszik-jobb {
+opacity: 0;
+transform: translateX(52px);
+will-change: transform, opacity;
+}
+
+.uszik-jobb.lathato {
+animation: beuszasJobbrol 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Felső menü */
 .navbar {
-background-color: #ffffff;
+background-color: rgba(255, 255, 255, 0.94);
+backdrop-filter: blur(8px);
 border-bottom: 1px solid #e2e8f0;
+box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 position: sticky;
 top: 0;
 z-index: 10;
 }
 
 .nav-inner {
-max-width: 1040px;
+max-width: 1080px;
 margin: 0 auto;
-padding: 14px 20px;
+padding: 14px 22px;
 display: flex;
 justify-content: space-between;
 align-items: center;
@@ -42,132 +67,205 @@ flex-wrap: wrap;
 }
 
 .logo {
+display: inline-flex;
+align-items: center;
+flex-shrink: 0;
 font-weight: bold;
-font-size: 1.1rem;
+font-size: 1.15rem;
 color: #0f172a;
 text-decoration: none;
 }
 
+.logo img {
+height: 38px;
+max-height: 38px;
+max-width: 175px;
+width: auto;
+display: block;
+object-fit: contain;
+border-radius: 6px;
+}
+
 .nav-links {
 display: flex;
-gap: 18px;
+gap: 22px;
 flex-wrap: wrap;
 }
 
 .nav-links a {
+position: relative;
 text-decoration: none;
 color: #334155;
 font-size: 0.95rem;
+font-weight: 600;
+padding: 4px 0;
+transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+content: "";
+position: absolute;
+left: 0;
+bottom: 0;
+width: 0;
+height: 2px;
+background-color: #1d4ed8;
+transition: width 0.25s ease;
 }
 
 .nav-links a:hover {
 color: #1d4ed8;
 }
 
+.nav-links a:hover::after {
+width: 100%;
+}
+
 /* Fejléc */
 .hero {
-background: linear-gradient(135deg, #0f172a, #1d4ed8);
+position: relative;
+background:
+radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.35), transparent 45%),
+linear-gradient(135deg, #0b1324 0%, #162d59 52%, #1d4ed8 100%);
 color: #ffffff;
-padding: 72px 20px;
+padding: 84px 22px;
+overflow-x: hidden;
+border-bottom: 4px solid #3b82f6;
 }
 
 .hero-inner {
-max-width: 780px;
+max-width: 800px;
 margin: 0 auto;
 }
 
 .badge {
 display: inline-block;
-background-color: rgba(255, 255, 255, 0.16);
-padding: 6px 12px;
+background-color: rgba(255, 255, 255, 0.14);
+border: 1px solid rgba(255, 255, 255, 0.25);
+padding: 6px 14px;
 border-radius: 999px;
 font-size: 0.85rem;
-margin-bottom: 16px;
+font-weight: 600;
+letter-spacing: 0.3px;
+margin-bottom: 18px;
 }
 
 .hero h1 {
-font-size: 2.4rem;
-margin-bottom: 14px;
+font-size: 2.6rem;
+line-height: 1.2;
+letter-spacing: -0.5px;
+margin-bottom: 16px;
 }
 
 .hero p {
-font-size: 1.08rem;
-opacity: 0.95;
-margin-bottom: 24px;
+font-size: 1.12rem;
+color: #e2e8f0;
+max-width: 680px;
+margin-bottom: 28px;
 }
 
 .hero-actions {
 display: flex;
-gap: 12px;
+gap: 14px;
 flex-wrap: wrap;
 }
 
 .btn {
 display: inline-block;
-padding: 11px 20px;
-border-radius: 8px;
+padding: 12px 24px;
+border-radius: 10px;
 text-decoration: none;
 font-weight: bold;
+font-size: 0.96rem;
+transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+transform: translateY(-2px);
 }
 
 .btn-primary {
 background-color: #ffffff;
 color: #1d4ed8;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+background-color: #f8fafc;
+box-shadow: 0 12px 24px rgba(0, 0, 0, 0.26);
 }
 
 .btn-secondary {
-border: 1px solid rgba(255, 255, 255, 0.5);
+background-color: rgba(255, 255, 255, 0.08);
+border: 1px solid rgba(255, 255, 255, 0.55);
 color: #ffffff;
+}
+
+.btn-secondary:hover {
+background-color: rgba(255, 255, 255, 0.18);
 }
 
 /* Szakaszok */
 .section {
-padding: 64px 0;
+padding: 72px 0;
+overflow-x: hidden;
 }
 
 .section-alt {
-background-color: #eef2f6;
+background-color: #e9eff6;
+border-top: 1px solid #dde6f0;
+border-bottom: 1px solid #dde6f0;
 }
 
 .section h2 {
-font-size: 1.8rem;
-margin-bottom: 12px;
+position: relative;
+font-size: 1.9rem;
+color: #0f172a;
+padding-left: 16px;
+margin-bottom: 14px;
+border-left: 5px solid #1d4ed8;
 }
 
 .lead {
-max-width: 740px;
-color: #334155;
-margin-bottom: 28px;
+max-width: 760px;
+color: #475569;
+font-size: 1.03rem;
+margin-bottom: 32px;
 }
 
 .info-grid,
-.services-grid,
-.portfolio-grid {
+.services-grid {
 display: grid;
-grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-gap: 20px;
+grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+gap: 22px;
 }
 
+/* Kártyák */
 .info-box,
 .service-card,
-.project-card,
 .contact-card {
 background-color: #ffffff;
-border-radius: 12px;
-border: 1px solid #e2e8f0;
-box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+border-radius: 14px;
+border: 1px solid #dbe4ef;
+border-top: 4px solid #1d4ed8;
+box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+padding: 24px;
 }
 
-.info-box,
-.service-card,
-.contact-card {
-padding: 22px;
+.info-box:hover,
+.service-card:hover,
+.contact-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+border-top-color: #2563eb;
 }
 
 .info-box h3,
 .service-card h3 {
-margin-bottom: 8px;
-font-size: 1.12rem;
+color: #0f172a;
+margin-bottom: 10px;
+font-size: 1.15rem;
 }
 
 .info-box p,
@@ -176,86 +274,157 @@ color: #475569;
 font-size: 0.96rem;
 }
 
-/* Portfólió kártyák képpel és leírással */
+/* Letisztult fotós galéria ("Munkáink és képek") — 2x2-es rács */
+.portfolio-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 24px;
+}
+
 .project-card {
+background-color: #ffffff;
+border-radius: 14px;
+border: 1px solid #dbe4ef;
 overflow: hidden;
 display: flex;
 flex-direction: column;
+box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.project-card img {
+.project-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+border-color: #bfdbfe;
+}
+
+.project-media {
+aspect-ratio: 16 / 10;
 width: 100%;
-height: 210px;
+overflow: hidden;
+background-color: #e2e8f0;
+}
+
+.project-media img {
+width: 100%;
+height: 100%;
 object-fit: cover;
-background-color: #cbd5e1;
 display: block;
+transition: transform 0.35s ease;
+}
+
+.project-card:hover .project-media img {
+transform: scale(1.04);
 }
 
 .project-body {
 padding: 20px;
+display: flex;
+flex-direction: column;
+flex: 1;
 }
 
 .tag {
-display: inline-block;
-font-size: 0.78rem;
+align-self: flex-start;
+font-size: 0.76rem;
 font-weight: bold;
 color: #1d4ed8;
-background-color: #dbeafe;
+background-color: #eff6ff;
+border: 1px solid #bfdbfe;
 padding: 4px 10px;
 border-radius: 999px;
 margin-bottom: 10px;
 }
 
 .project-body h3 {
+color: #0f172a;
 margin-bottom: 8px;
-font-size: 1.15rem;
+font-size: 1.12rem;
+line-height: 1.35;
 }
 
 .project-body p {
 color: #475569;
-font-size: 0.95rem;
+font-size: 0.94rem;
+line-height: 1.55;
+}
+
+/* Kapcsolat kártya */
+.contact-card p {
+font-size: 1.02rem;
+color: #334155;
 }
 
 .contact-card p + p {
-margin-top: 8px;
+margin-top: 10px;
 }
 
-.footer {
-background-color: #0f172a;
-color: #cbd5e1;
-text-align: center;
-padding: 24px 20px;
-font-size: 0.9rem;
-}.nav-inner {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 16px;
-}
-
-.logo {
-display: inline-flex;
-align-items: center;
-flex-shrink: 0;
-}
-
-.logo img {
-height: 36px;
-max-height: 36px;
-max-width: 170px;
-width: auto;
-display: block;
-object-fit: contain;
-border-radius: 6px;
-}
-
-.contact-card a,
-.footer a {
-color: inherit;
+.contact-card a {
+color: #1d4ed8;
+font-weight: 600;
 text-decoration: none;
 }
 
-.contact-card a:hover,
+.contact-card a:hover {
+text-decoration: underline;
+}
+
+/* Lábléc és kék "Vissza a tetejére" gomb a legalján */
+.footer {
+background-color: #0b1324;
+color: #cbd5e1;
+text-align: center;
+padding: 30px 20px;
+font-size: 0.92rem;
+border-top: 3px solid #1d4ed8;
+}
+
+.footer-contact {
+margin-top: 6px;
+}
+
+.footer a {
+color: #ffffff;
+text-decoration: none;
+}
+
 .footer a:hover {
 text-decoration: underline;
+}
+
+.top-link-wrap {
+margin-top: 18px;
+}
+
+.top-link {
+display: inline-block;
+padding: 10px 22px;
+border-radius: 9px;
+background-color: #1d4ed8;
+color: #ffffff;
+font-weight: bold;
+font-size: 0.92rem;
+text-decoration: none;
+transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.top-link:hover {
+background-color: #2563eb;
+transform: translateY(-2px);
+text-decoration: none;
+}
+
+@media (max-width: 720px) {
+.portfolio-grid {
+grid-template-columns: 1fr;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.uszik-jobb,
+.uszik-jobb.lathato {
+animation: none;
+opacity: 1;
+transform: none;
+}
 }
